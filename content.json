@@ -1,0 +1,365 @@
+{
+ "_how_to_edit": "Edit the text between the quote marks. Keep the commas and brackets. Use <i>...</i> for italics. Shortcuts: {PW} writes Polistes wattii and {XG} writes Xenos gadagkari in italics. Read README.md for examples.",
+ "site": {
+  "url": "https://www.deepaknain.in/",
+  "email": "dnain952@gmail.com",
+  "updated": "December 2026"
+ },
+ "hero": {
+  "headline": "I study how a tiny parasite changes the life of a social wasp.",
+  "role": "Behavioural ecologist, PhD thesis submitted 2026",
+  "affiliation": "Panjab University, Chandigarh, and IISER Mohali",
+  "intro": "I am Deepak Nain, a behavioural ecologist working on the strepsipteran {XG} and its host, the paper wasp {PW}, at Panjab University, Chandigarh, and IISER Mohali.",
+  "status": "I submitted my PhD thesis in 2026 and I am looking for postdoctoral positions.",
+  "portrait": {
+   "file": "portrait.jpg",
+   "alt": "Deepak Nain in front of a collection of pinned butterflies and moths"
+  },
+  "fieldwork_line": "Three seasons, 2023 to 2025, following individually marked wasps"
+ },
+ "links": [
+  {
+   "label": "Google Scholar",
+   "url": "https://scholar.google.com/citations?user=Oh25V3kAAAAJ&hl=en"
+  },
+  {
+   "label": "ORCID",
+   "url": "https://orcid.org/0000-0001-8278-4037",
+   "detail": "0000-0001-8278-4037"
+  },
+  {
+   "label": "LinkedIn",
+   "url": "https://www.linkedin.com/in/deepak-nain-275579204/"
+  }
+ ],
+ "research": {
+  "lead": "Strepsipterans are insects that live inside other insects. I use {XG} and {PW} to ask what a parasite does to its host’s body, microbes, reproduction and behaviour, and what that means for life in a social group.",
+  "threads": [
+   {
+    "title": "A new species of parasite",
+    "text": [
+     "I co-described {XG} Sen & Nain, 2024, from {PW} in Punjab, with its morphology, biology and place in a mitochondrial COI phylogeny."
+    ],
+    "note": "<a href=\"https://doi.org/10.11646/zootaxa.5493.5.5\">Zootaxa, 2024</a>",
+    "figure": {
+     "file": "xenos-male",
+     "alt": "Winged male Xenos seen from the side, with a 1 mm scale bar",
+     "caption": "Male <i>Xenos</i>, multi-focus microscope image"
+    }
+   },
+   {
+    "title": "Parasitism and the host microbiota",
+    "text": [
+     "Using 16S rRNA sequencing on Oxford Nanopore, we found that the bacterial community of a parasitised wasp comes to resemble that of the parasite. A follow-up compared the microbiota of four polistine wasp species from India."
+    ],
+    "note": "<a href=\"https://doi.org/10.1007/s00248-025-02517-0\">Microbial Ecology, 2025</a> and <a href=\"https://doi.org/10.1007/s00248-026-02866-4\">Microbial Ecology, 2026</a>"
+   },
+   {
+    "title": "Reproductive costs to the host",
+    "text": [
+     "I examine seasonal prevalence of the parasite and parasitic castration in {PW}, using dissection and testis histology."
+    ],
+    "note": "Part of my PhD thesis, not yet published",
+    "figure": {
+     "file": "histology",
+     "alt": "Researcher at a microscope with a stained tissue section on the screen",
+     "caption": "Examining a stained testis section"
+    }
+   },
+   {
+    "title": "Behaviour of parasitised wasps",
+    "text": [
+     "Over three field seasons (2023 to 2025) I followed individually marked, parasitised wasps in their nest-free aggregations, using repeated scan sampling."
+    ],
+    "note": "Part of my PhD thesis, not yet published"
+   }
+  ]
+ },
+ "publications": [
+  {
+   "year": "2026",
+   "authors": "Rana A*, Nain D*, Gadad H, Shreyansh, Raychoudhury R, Sen R",
+   "title": "Microbiota of polistine wasps: a comparison of four species from India",
+   "journal": "Microbial Ecology",
+   "volume": "89: 223",
+   "doi": "10.1007/s00248-026-02866-4",
+   "cover": "microbial-ecology"
+  },
+  {
+   "year": "2025",
+   "authors": "Nain D*, Rana A*, Raychoudhury R, Sen R",
+   "title": "Parasite-induced replacement of host microbiota: impact of {XG} parasitization on the microbiota of {PW}",
+   "journal": "Microbial Ecology",
+   "volume": "88: 20",
+   "doi": "10.1007/s00248-025-02517-0",
+   "cover": "microbial-ecology"
+  },
+  {
+   "year": "2024",
+   "authors": "Nain D, Rana A, Raychoudhury R, Sen R",
+   "title": "Morphology, biology and phylogeny of {XG} sp. nov. (Strepsiptera: Xenidae): an endoparasite of {PW} (Hymenoptera: Vespidae)",
+   "journal": "Zootaxa",
+   "volume": "5493(5): 561–576",
+   "doi": "10.11646/zootaxa.5493.5.5",
+   "cover": "zootaxa"
+  },
+  {
+   "year": "2023",
+   "authors": "Nain D, Sen R",
+   "title": "A review of our meagre knowledge of Asian <i>Polistes</i>, and a call for more studies",
+   "journal": "Journal of the Indian Institute of Science",
+   "volume": "103(4): 1049–1064",
+   "doi": "10.1007/s41745-023-00402-8",
+   "cover": "jiisc"
+  },
+  {
+   "year": "2022",
+   "authors": "Sen R, Malhotra K, Gupta M, Kaur R, Bawa D, Duhan M, Sandhi S, Songara P, Nain D, Raychoudhury R",
+   "title": "Coping with the ‘Indian summer’: unique nesting cycle and nest architecture of the paper wasp, {PW}",
+   "journal": "The Science of Nature",
+   "volume": "109: 31",
+   "doi": "10.1007/s00114-022-01801-0",
+   "cover": "science-of-nature"
+  }
+ ],
+ "talks": [
+  {
+   "date": "Jul 2026",
+   "title": "Microbial and behavioural shifts under parasitism: {XG} in the eusocial wasp {PW}",
+   "venue": "ISBE 2026, Turin, Italy",
+   "prize": "",
+   "link": "https://www.isbe2026.com/",
+   "link_label": "Conference website"
+  },
+  {
+   "date": "Mar 2026",
+   "title": "Strepsipteran parasite-driven microbiome shifts in the eusocial wasp {PW}",
+   "venue": "National Symposium on Bioprospection for Sustainable Healthcare, Panjab University",
+   "prize": "",
+   "link": "",
+   "link_label": ""
+  },
+  {
+   "date": "Jan 2026",
+   "title": "Host–parasite interactions: microbiome alterations in {PW} by {XG}",
+   "venue": "ICAB 2026, Banaras Hindu University, Varanasi",
+   "prize": "Best Poster Award",
+   "link": "https://www.bhu.ac.in/Images/files/ICAB%20Brochure.pdf",
+   "link_label": "Conference brochure (PDF)"
+  },
+  {
+   "date": "Aug 2025",
+   "title": "{XG} sp. nov. and its effect on microbial communities of {PW}",
+   "venue": "ESEB 2025, Barcelona, Spain",
+   "prize": "",
+   "link": "https://eseb2025.com/",
+   "link_label": "Conference website"
+  },
+  {
+   "date": "Nov 2024",
+   "title": "{XG} sp. nov. in the Indian population of {PW}",
+   "venue": "Entomology 2024 (ESA), Phoenix, USA",
+   "prize": "",
+   "link": "https://www.entsoc.org/entomology2024",
+   "link_label": "Conference website"
+  },
+  {
+   "date": "Oct 2023",
+   "title": "{XG} sp. nov. infects the Indian population of the eusocial wasp {PW}",
+   "venue": "CHASCON 2023, Panjab University",
+   "prize": "",
+   "link": "https://chascon.puchd.ac.in/",
+   "link_label": "CHASCON website"
+  },
+  {
+   "date": "Feb 2023",
+   "title": "Impact of parasitism on the microbial communities of {PW}",
+   "venue": "26th Punjab Science Congress, Fatehgarh Sahib",
+   "prize": "",
+   "link": "https://sggswu.edu.in/punjab-science-congress.html",
+   "link_label": "Conference website"
+  },
+  {
+   "date": "Oct 2022",
+   "title": "Microbial communities of healthy and parasitised {PW}",
+   "venue": "AMRMIC 2022, Pondicherry University",
+   "prize": "Best Poster Award",
+   "link": "https://www.pondiuni.edu.in/university_news/an-international-conference-on-antimicrobial-resistance-microbiome-under-changing-climate-amrmic-2022-last-date-extended-department-of-microbiology",
+   "link_label": "Event page"
+  },
+  {
+   "date": "Sep 2022",
+   "title": "The effects of the strepsipteran parasite <i>Xenos</i> on the social wasp <i>Polistes</i>",
+   "venue": "CHASCON 2022, Panjab University",
+   "prize": "",
+   "link": "https://chascon.puchd.ac.in/",
+   "link_label": "CHASCON website"
+  },
+  {
+   "date": "Feb 2022",
+   "title": "Asian <i>Polistes</i>: what we know and what we are waiting for",
+   "venue": "ISEB 2022, Punjabi University, Patiala",
+   "prize": "",
+   "link": "https://sites.google.com/evolutionindia.org/iseb3/home",
+   "link_label": "Conference website"
+  }
+ ],
+ "awards": [
+  {
+   "year": "2026",
+   "title": "ISBE Travel Grant",
+   "detail": "International Society for Behavioural Ecology congress, Turin"
+  },
+  {
+   "year": "2026",
+   "title": "Best Poster Award",
+   "detail": "ICAB 2026, Varanasi"
+  },
+  {
+   "year": "2025",
+   "title": "ANRF International Travel Grant",
+   "detail": "ESEB 2025, Barcelona"
+  },
+  {
+   "year": "2024",
+   "title": "CSIR International Travel Grant",
+   "detail": "Entomology 2024, Phoenix"
+  },
+  {
+   "year": "2024",
+   "title": "CSIR NET Junior Research Fellowship",
+   "detail": "All India Rank 53"
+  },
+  {
+   "year": "2024",
+   "title": "DST INSPIRE Senior Research Fellowship",
+   "detail": ""
+  },
+  {
+   "year": "2022",
+   "title": "DST INSPIRE Junior Research Fellowship",
+   "detail": ""
+  },
+  {
+   "year": "2022",
+   "title": "Best Poster Award",
+   "detail": "AMRMIC 2022, Pondicherry"
+  },
+  {
+   "year": "2015–20",
+   "title": "DST INSPIRE Scholarship for Higher Education",
+   "detail": ""
+  }
+ ],
+ "funding": [
+  {
+   "name": "DST INSPIRE",
+   "full": "Innovation in Science Pursuit for Inspired Research, a programme of the Department of Science and Technology (DST), Government of India.",
+   "gave": "Scholarship for Higher Education 2015–20, Junior Research Fellowship 2022, Senior Research Fellowship 2024.",
+   "links": [
+    {
+     "label": "INSPIRE portal",
+     "url": "https://www.online-inspire.gov.in/"
+    },
+    {
+     "label": "DST",
+     "url": "https://dst.gov.in/"
+    }
+   ]
+  },
+  {
+   "name": "CSIR",
+   "full": "Council of Scientific and Industrial Research, India.",
+   "gave": "NET Junior Research Fellowship 2024 (All India Rank 53) and an international travel grant for Entomology 2024.",
+   "links": [
+    {
+     "label": "csir.res.in",
+     "url": "https://www.csir.res.in/"
+    }
+   ]
+  },
+  {
+   "name": "ANRF",
+   "full": "Anusandhan National Research Foundation, India. It has taken over the work of the Science and Engineering Research Board (SERB).",
+   "gave": "International travel grant for ESEB 2025.",
+   "links": [
+    {
+     "label": "anrfonline.in",
+     "url": "https://anrfonline.in/ANRF/About"
+    }
+   ]
+  },
+  {
+   "name": "ISBE",
+   "full": "International Society for Behavioural Ecology.",
+   "gave": "Travel grant for the ISBE 2026 congress in Turin.",
+   "links": [
+    {
+     "label": "behavecol.com",
+     "url": "https://www.behavecol.com/"
+    }
+   ]
+  }
+ ],
+ "methods": [
+  {
+   "title": "Field and behaviour",
+   "text": "Long-term field observation, individual paint marking, scan sampling, nesting biology."
+  },
+  {
+   "title": "Taxonomy and morphology",
+   "text": "Species description, stereomicroscopy, dissection, COI phylogeny."
+  },
+  {
+   "title": "Histology",
+   "text": "Tissue fixation, haematoxylin and eosin staining, image analysis of testis structure."
+  },
+  {
+   "title": "Microbiome and analysis",
+   "text": "16S rRNA amplicon sequencing (Oxford Nanopore), community analysis including PERMANOVA, statistics in R."
+  }
+ ],
+ "background": {
+  "entries": [
+   {
+    "years": "2021–26",
+    "title": "PhD in Zoology (thesis submitted)",
+    "details": [
+     "Thesis: Description of the strepsipteran parasite <i>Xenos</i> sp. and its effect on the biology of <i>Polistes wattii</i>.",
+     "Panjab University, Chandigarh; research carried out at IISER Mohali.",
+     "Supervisors: Dr Ruchira Sen and Dr Rhitoban Raychoudhury."
+    ]
+   },
+   {
+    "years": "2018–20",
+    "title": "MSc in Zoology",
+    "details": [
+     "Kurukshetra University"
+    ]
+   },
+   {
+    "years": "2015–18",
+    "title": "BSc in Zoology, Botany and Chemistry",
+    "details": [
+     "University College, Kurukshetra University"
+    ]
+   }
+  ],
+  "memberships": "Member of the Entomological Society of America (ESA), the European Society for Evolutionary Biology (ESEB), the International Society for Behavioural Ecology (ISBE) and the Association for the Study of Animal Behaviour (ASAB)."
+ },
+ "contact": {
+  "text": "I would be glad to hear about postdoctoral positions and collaborations on social insects, host–parasite interactions and behaviour.",
+  "place": "Chandigarh, India"
+ },
+ "more_photos": [],
+ "protection": {
+  "_note": "Watermark is added to the published copies of your photos and videos, never to the originals in media/. Set watermark to false to switch it off. Files whose names start with an entry in watermark_skip are left alone (journal covers belong to publishers).",
+  "watermark": true,
+  "watermark_text": "© Deepak Nain",
+  "watermark_skip": [
+   "cover-",
+   "og."
+  ],
+  "rights": "© 2026 Deepak Nain. All rights reserved. The photographs and videos on this site may not be copied, downloaded, shared or reused without my written permission."
+ }
+}
