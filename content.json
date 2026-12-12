@@ -1,5 +1,5 @@
 {
- "_how_to_edit": "Edit the text between the quote marks. Keep the commas and brackets. Use <i>...</i> for italics. Shortcuts: {PW} writes Polistes wattii and {XG} writes Xenos gadagkari in italics. Read README.md for examples.",
+ "_how_to_edit": "Edit the text between the quote marks. Keep the commas and brackets. Use <i>...</i> for italics. Shortcuts: {PW} writes Polistes wattii and {XG} writes Xenos gadagkari in italics. To make words a link, write [words to click](https://address). Read README.md for examples.",
  "site": {
   "url": "https://www.deepaknain.in/",
   "email": "dnain952@gmail.com",
@@ -9,7 +9,7 @@
   "headline": "I study how a tiny parasite changes the life of a social wasp.",
   "role": "Behavioural ecologist, PhD thesis submitted 2026",
   "affiliation": "Panjab University, Chandigarh, and IISER Mohali",
-  "intro": "I am Deepak Nain, a behavioural ecologist working on the strepsipteran {XG} and its host, the paper wasp {PW}, at Panjab University, Chandigarh, and IISER Mohali.",
+  "intro": "I am Deepak Nain, a behavioural ecologist working on the strepsipteran {XG} and its host, the paper wasp {PW}, at [Panjab University, Chandigarh](https://puchd.ac.in/), and [IISER Mohali](https://www.iisermohali.ac.in/).",
   "status": "I submitted my PhD thesis in 2026 and I am looking for postdoctoral positions.",
   "portrait": {
    "file": "portrait.jpg",
@@ -326,8 +326,9 @@
     "title": "PhD in Zoology (thesis submitted)",
     "details": [
      "Thesis: Description of the strepsipteran parasite <i>Xenos</i> sp. and its effect on the biology of <i>Polistes wattii</i>.",
-     "Panjab University, Chandigarh; research carried out at IISER Mohali.",
-     "Supervisors: Dr Ruchira Sen and Dr Rhitoban Raychoudhury."
+     "[Panjab University, Chandigarh](https://puchd.ac.in/); research carried out at [IISER Mohali](https://www.iisermohali.ac.in/).",
+     "Supervisor: [Dr Ruchira Sen](https://www.ruchirasen.in/) (Sri Guru Gobind Singh College, Chandigarh).",
+     "Co-supervisor: [Dr Rhitoban Raychoudhury](https://www.iisermohali.ac.in/faculty/dbs/rhitoban) (IISER Mohali)."
     ]
    },
    {
@@ -345,7 +346,7 @@
     ]
    }
   ],
-  "memberships": "Member of the Entomological Society of America (ESA), the European Society for Evolutionary Biology (ESEB), the International Society for Behavioural Ecology (ISBE) and the Association for the Study of Animal Behaviour (ASAB)."
+  "memberships": "Member of the Entomological Society of America (ESA), the European Society for Evolutionary Biology (ESEB), the International Society for Behavioural Ecology (ISBE), the Association for the Study of Animal Behaviour (ASAB), the British Ecological Society (BES), the International Society of Hymenopterists (ISH) and the Society for the Study of Evolution (SSE)."
  },
  "contact": {
   "text": "I would be glad to hear about postdoctoral positions and collaborations on social insects, host–parasite interactions and behaviour.",

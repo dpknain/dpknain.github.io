@@ -27,6 +27,7 @@ A small program (`build.py`) turns them into the finished page. GitHub runs it f
 **The four rules of the file**
 - Text goes between double quotes: `"like this"`.
 - Entries in a list are separated by a comma. There is **no comma after the last entry**.
+- To make words a link, write `[the words to click](https://the-address)`, for example `[IISER Mohali](https://www.iisermohali.ac.in/)`. Links work in any text.
 - For *italics* write `<i>Polistes wattii</i>`. As shortcuts, `{PW}` writes *Polistes wattii* and `{XG}` writes *Xenos gadagkari*.
 - If you need a double quote inside a text, write `\"`.
 

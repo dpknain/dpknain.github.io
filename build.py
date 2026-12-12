@@ -21,9 +21,11 @@ except FileNotFoundError:
     fail('content.json is missing. Keep it in the same folder as build.py.')
 
 def T(x):
-    """Text from content.json: shortcuts {PW} and {XG}, and a bare & becomes &amp;."""
+    """Text from content.json: shortcuts {PW} and {XG}, a bare & becomes &amp;, and [words](https://address) becomes a link."""
     x=str(x).replace('{PW}',PW).replace('{XG}',XG)
-    return re.sub(r'&(?!#?\w+;)','&amp;',x)
+    x=re.sub(r'&(?!#?\w+;)','&amp;',x)
+    # a link: write [words to click](https://address) inside any text
+    return re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)',r'<a href="\2" target="_blank" rel="noopener">\1</a>',x)
 def AU(x): return re.sub(r'Nain D',ME,T(x))
 def U(x): return re.sub(r'&(?!amp;)','&amp;',x)
 def need(d,keys,where):
