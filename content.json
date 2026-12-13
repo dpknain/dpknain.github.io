@@ -17,6 +17,20 @@
   },
   "fieldwork_line": "Three seasons, 2023 to 2025, following individually marked wasps"
  },
+ "news": [
+  {
+   "date": "20–22 Dec 2026",
+   "text": "Presenting a poster at ISEB 7, the 7th conference of the Indian Society of Evolutionary Biologists, at BITS Pilani K. K. Birla Goa Campus. The theme is evolutionary approaches to addressing global challenges.",
+   "link": "https://sites.google.com/view/iseb7/home",
+   "link_label": "Conference website"
+  },
+  {
+   "date": "2026",
+   "text": "New paper in <i>Microbial Ecology</i>: the microbiota of four polistine wasp species from India, with Anjali Rana as joint first author.",
+   "link": "https://doi.org/10.1007/s00248-026-02866-4",
+   "link_label": "Read the paper"
+  }
+ ],
  "links": [
   {
    "label": "Google Scholar",

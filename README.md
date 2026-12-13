@@ -37,6 +37,17 @@ A small program (`build.py`) turns them into the finished page. GitHub runs it f
 
 Put new entries at the **top** of their list (newest first). Each example is one entry; remember the comma after it when something follows.
 
+**A news item** (in `"news"`). The newest goes at the top. `link` and `link_label` are optional; leave them out for a plain note.
+
+```json
+{
+ "date": "March 2027",
+ "text": "Gave a talk at the <i>Polistes</i> meeting in Delhi.",
+ "link": "https://example.org/meeting",
+ "link_label": "Meeting website"
+},
+```
+
 **A new paper** (in `"publications"`). Write your own name as `Nain D`; it is made bold automatically. Add `*` for equal contribution. `"cover"` is optional: save the journal cover as `media/cover-NAME.jpg` and write NAME here; leave `""` for a plain journal tile.
 ```json
 {

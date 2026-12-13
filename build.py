@@ -111,7 +111,7 @@ a('''<style>
 @media (max-width:760px){.bar{padding-top:10px;padding-bottom:0;gap:0}.top nav{width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:10px 12px}[id]{scroll-margin-top:96px}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar"><a href="#" class="strong-link" style="display:contents"><strong>Deepak Nain</strong></a><nav aria-label="Sections"><a href="#research">Research</a><a href="#gallery">Gallery</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
+<header class="top"><div class="wrap bar"><a href="#" class="strong-link" style="display:contents"><strong>Deepak Nain</strong></a><nav aria-label="Sections"><a href="#news">News</a><a href="#research">Research</a><a href="#gallery">Gallery</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main">
 <style>
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:48px}
@@ -201,6 +201,26 @@ figure img,figure video{display:block;width:100%;border-radius:8px}video{backgro
 @media (max-width:600px){.pair,.duo,.show,.micro,.micro.lower{grid-template-columns:1fr}.trio{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
 </style>
 ''')
+NEWS=C.get('news',[])
+if NEWS:
+    a('''<style>
+.news li{grid-template-columns:148px 1fr}
+.news .when{color:var(--soft);font-size:.95rem;padding-top:2px}
+.news p{max-width:62ch}
+.news .more{display:inline-block;margin-top:6px;font-size:.95rem}
+@media (max-width:520px){.news li{grid-template-columns:1fr}}
+</style>
+''')
+    out=['<section class="wrap sec" id="news"><h2>News</h2><div>\n<ul class="list news">\n']
+    for n in NEWS:
+        need(n,['date','text'],'news items')
+        li=f'<li><span class="when">{T(n["date"])}</span><div><p>{T(n["text"])}</p>'
+        if n.get('link'):
+            li+=f'<a class="more" href="{n["link"]}">{T(n.get("link_label","Read more"))}</a>'
+        out.append(li+'</div></li>\n')
+    out.append('</ul>\n</div></section>\n')
+    a(''.join(out))
+
 R=C['research']
 rs=[f'<section class="wrap sec" id="research"><h2>Research</h2><div>\n<p class="lead">{T(R["lead"])}</p>\n']
 for th in R['threads']:
