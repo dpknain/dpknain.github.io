@@ -90,7 +90,7 @@ a('''<!DOCTYPE html>
 body{background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--sans)}
 a{color:var(--amber);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;text-wrap:balance}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 img,video{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
 @media print{html{font-size:11pt}.top,.skip,.zoom,figure,video,.stage,#gallery,.links,dialog{display:none!important}.art{display:block!important}
@@ -114,14 +114,14 @@ a('''<style>
 <header class="top"><div class="wrap bar"><a href="#" class="strong-link" style="display:contents"><strong>Deepak Nain</strong></a><nav aria-label="Sections"><a href="#research">Research</a><a href="#gallery">Gallery</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main">
 <style>
-.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:48px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:48px}
 .hero h1{font-size:clamp(2rem,4.4vw,3.15rem)}
-.hero .who{margin-top:22px;max-width:56ch;font-size:1.15rem;color:var(--soft)}
+.hero .who{margin-top:22px;max-width:58ch;font-size:1.15rem;color:var(--soft)}
 .status{margin-top:22px;border-left:4px solid var(--gold);padding-left:14px;max-width:52ch}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .links a{border:1px solid var(--line);border-radius:6px;padding:8px 16px;text-decoration:none;color:var(--ink);font-weight:600}
 .links a:hover{border-color:var(--gold)}.links a.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.art{max-width:380px;width:100%;justify-self:center}
+.art{max-width:450px;width:100%;justify-self:center}
 .art img{display:block;width:100%;height:auto;border-radius:10px}
 @media (max-width:820px){.hero{grid-template-columns:1fr;gap:36px;padding-top:40px;padding-bottom:44px}.art{max-width:280px}}
 </style>
@@ -131,22 +131,24 @@ n_travel=sum('Travel Grant' in _t for _y,_t,_s in awards)
 n_poster=sum(_t=='Best Poster Award' for _y,_t,_s in awards)
 a(f'''<style>
 .stage{{position:relative;overflow:hidden;background:#100c08;height:clamp(500px,82vh,760px)}}
-.stage video{{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:50% 38%;border-radius:0;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+.films{{position:absolute;top:0;right:0;width:62%;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:3px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+.stage video{{width:100%;height:100%;min-width:0;object-fit:cover;object-position:50% 38%;border-radius:0;display:block}}
+.stage video#bgv2{{object-position:50% 50%}}
 .stage .wrap{{position:relative;height:100%;display:flex;align-items:center;pointer-events:none}}
 .stage .cap{{max-width:min(46%,520px)}}
 .stage h1{{color:#faf6ee;font-size:clamp(2.1rem,4.6vw,3.6rem)}}
 .byline{{margin-top:26px;color:#e6dcc8;font-size:1.05rem;line-height:1.5}}.byline strong{{display:block;font-family:var(--serif);font-weight:600;font-size:1.3rem;color:#faf6ee}}
 #bgb{{position:absolute;right:14px;bottom:14px;font:600 .85rem var(--sans);color:#faf6ee;background:rgba(16,12,8,.78);border:1px solid rgba(255,245,225,.35);border-radius:6px;padding:8px 12px;cursor:pointer}}
 #bgb:focus-visible{{outline:2px solid var(--gold);outline-offset:3px}}
-@media (max-width:820px){{.stage{{height:clamp(440px,76vh,680px)}}.stage video{{width:100%;-webkit-mask-image:none;mask-image:none}}
+@media (max-width:820px){{.stage{{height:clamp(440px,76vh,680px)}}.films{{width:100%;-webkit-mask-image:none;mask-image:none}}
 .stage::after{{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,rgba(16,12,8,.9) 88%);pointer-events:none}}
 .stage .wrap{{align-items:flex-end;padding-bottom:70px;z-index:1}}.stage .cap{{max-width:100%;text-shadow:0 1px 8px rgba(0,0,0,.7)}}#bgb{{z-index:2}}}}
-@media print{{.stage{{height:auto}}.stage video,#bgb{{display:none}}.stage{{background:none}}.stage .cap{{max-width:100%}}.stage h1,.byline,.byline strong{{color:#000}}}}
+@media print{{.stage{{height:auto}}.films,#bgb{{display:none}}.stage{{background:none}}.stage .cap{{max-width:100%}}.stage h1,.byline,.byline strong{{color:#000}}}}
 </style>
 <div class="stage">
-<video id="bgv" controlsList="nodownload noremoteplayback" disablePictureInPicture muted loop playsinline preload="auto" poster="media/hero-poster.jpg" src="media/hero.mp4" aria-label="A paper wasp emerging from its nest cell"></video>
+<div class="films"><video id="bgv" controlsList="nodownload noremoteplayback" disablePictureInPicture muted loop playsinline preload="auto" poster="media/hero-poster.jpg" src="media/hero.mp4" aria-label="A paper wasp emerging from its nest cell"></video><video id="bgv2" controlsList="nodownload noremoteplayback" disablePictureInPicture muted loop playsinline preload="auto" poster="media/male-hero-poster.jpg" src="media/male-hero.mp4" aria-label="A winged adult male Xenos gadagkari under the microscope"></video></div>
 <div class="wrap"><div class="cap"><h1>{T(HERO["headline"])}</h1><p class="byline"><strong>Deepak Nain</strong>{T(HERO["role"])}<br>{T(HERO["affiliation"])}</p></div></div>
-<button type="button" id="bgb">Pause video</button>
+<button type="button" id="bgb">Pause videos</button>
 </div>
 <section class="wrap hero">
 <div>
@@ -185,7 +187,7 @@ figure{min-width:0}figcaption{color:var(--soft);font-size:.92rem;line-height:1.4
 figure img,figure video{display:block;width:100%;border-radius:8px}video{background:#000}
 .pair{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:20px;align-items:start}
 .pair video{aspect-ratio:4/5;object-fit:cover}
-.one{margin-top:20px;max-width:520px}
+.one{margin-top:20px;max-width:700px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
 .trio img,.trio video{aspect-ratio:3/4;height:auto;object-fit:cover}
 .trio .wide{grid-column:span 2}.trio .wide img{aspect-ratio:auto;height:calc(100% - 0px)}
@@ -225,6 +227,7 @@ a('''<style>
 a(f'''<section class="wrap sec" id="parasite"><h2>The parasite</h2><div>
 <p style="max-width:66ch;margin-bottom:20px">Male <i>Xenos</i> pupate and emerge from the wasp as winged adults. Females never pupate and stay inside their host all their lives.</p>
 <div class="micro">{vid("male","A winged adult male <i>Xenos</i> under the microscope")}{fig("sem-eye","Scanning electron micrograph of a compound eye with large, separate round lenses","Compound eye of a male <i>Xenos</i>, scanning electron micrograph")}</div>
+<div class="micro">{fig("female","An adult female Xenos, a pale yellow legless grub-like body with a darker brown head end","An adult female <i>Xenos gadagkari</i>, which never leaves its host")}{fig("female-planidia","Close-up of the female’s head end, translucent and filled with many small curled larvae","The female’s cephalothorax, filled with planidium larvae. From <a href='https://doi.org/10.11646/zootaxa.5493.5.5'>Nain et al., 2024</a>")}</div>
 <div class="micro lower">{fig("pupal-caps","Wasp abdomen with parasite pupal caps protruding between the segments","Several parasites in one host, showing their pupal caps")}{vid("stylopised","A parasitised (stylopised) wasp abdomen under the microscope")}</div>
 </div></section>
 ''')
@@ -352,12 +355,15 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});})();
 </script>
 <script>
-(function(){var v=document.getElementById('bgv'),b=document.getElementById('bgb');v.muted=true;
-function label(){b.textContent=v.paused?'Play video':'Pause video'}
-v.onplay=v.onpause=label;
-function play(){var p=v.play();if(p)p.catch(label)}
-b.onclick=function(){if(v.paused)play();else v.pause()};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){v.preload='none';label()}else play();})();
+(function(){var vs=[].slice.call(document.querySelectorAll('.films video')),b=document.getElementById('bgb');
+if(!vs.length||!b)return;
+vs.forEach(function(v){v.muted=true});
+function allPaused(){return vs.every(function(v){return v.paused})}
+function label(){b.textContent=allPaused()?'Play videos':'Pause videos'}
+vs.forEach(function(v){v.onplay=v.onpause=label});
+function play(){vs.forEach(function(v){var p=v.play();if(p)p.catch(label)})}
+b.onclick=function(){if(allPaused())play();else vs.forEach(function(v){v.pause()})};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){vs.forEach(function(v){v.preload='none'});label()}else play();})();
 </script>
 </body>
 </html>
@@ -387,25 +393,32 @@ def watermark_media():
     #   shown  = how wide it is shown, in screen pixels
     #   wkeep  = how much of its width is still visible after the page crops it (1 = all of it)
     #   hkeep  = the same for its height
+    #   'c'    = put the watermark at the bottom middle (for the two videos at the top,
+    #            whose crop changes with the window, so a corner mark could be cut off)
     # The watermark is scaled and placed from these, so that it looks the same size on
     # every picture and is never cut off at the edge. A file that is not listed here
     # uses the defaults below, which suit most photos.
     SHOWN_DEFAULT=374.0; TARGET=12.0   # the watermark should look about 12 screen pixels tall
     LOOK={
-      'hero.mp4':(794,1,.775),'portrait.jpg':(380,1,1),'xenos-male.jpg':(520,1,1),
-      'histology.jpg':(520,1,1),'male.mp4':(374,1,1),'sem-eye.jpg':(374,1,1),
-      'pupal-caps.jpg':(456,1,1),'stylopised.mp4':(292,1,.703),'wasp-head.jpg':(290,1,1),
-      'wasp-finger.jpg':(244,1,1),'young-nest.jpg':(244,.751,1),'detector.jpg':(244,1,1),
-      'comb.jpg':(504,1,.860),'jar.jpg':(244,1,1),'selfie.jpg':(244,.938,1),
-      'fieldwork.jpg':(504,1,.860),'emergence.mp4':(244,.684,1),'crowded-nest.mp4':(244,1,.749),
-      'cavity.mp4':(244,1,.749),'talk-isbe.jpg':(374,.660,1),'poster-eseb.jpg':(374,1,.968),
-      'talk-esa.jpg':(764,1,1),'isbe.jpg':(244,.810,1),'eseb.jpg':(244,.811,1),
-      'esa.jpg':(244,.600,1),'thesis.jpg':(314,1,1),'group.jpg':(434,1,1),
+      'hero.mp4':(495,0.805,1,'c'),'male-hero.mp4':(495,0.503,1,'c'),
+      'portrait.jpg':(450,1,1),'xenos-male.jpg':(700,1,1),'histology.jpg':(700,1,1),
+      'male.mp4':(474,1,1),'sem-eye.jpg':(474,1,1),'female.jpg':(474,1,1),
+      'female-planidia.jpg':(474,1,1),'pupal-caps.jpg':(578,1,1),'stylopised.mp4':(370,1,.702),
+      'wasp-head.jpg':(290,1,1),'wasp-finger.jpg':(311,1,.998),'young-nest.jpg':(311,.751,1),
+      'detector.jpg':(311,1,.998),'comb.jpg':(637,1,.867),'jar.jpg':(311,1,.998),
+      'selfie.jpg':(311,.939,1),'fieldwork.jpg':(637,1,.867),'emergence.mp4':(311,.684,1),
+      'crowded-nest.mp4':(311,1,.749),'cavity.mp4':(311,1,.749),'talk-isbe.jpg':(474,.660,1),
+      'poster-eseb.jpg':(474,1,.968),'talk-esa.jpg':(964,1,.999),'isbe.jpg':(311,.812,1),
+      'eseb.jpg':(311,.812,1),'esa.jpg':(311,.601,1),'thesis.jpg':(398,1,1),'group.jpg':(550,1,1),
     }
     def look(name):
-        shown,wkeep,hkeep=LOOK.get(name,(SHOWN_DEFAULT,1,1))
+        # a video's poster picture sits in exactly the same place, so it follows the video's entry
+        if name.endswith('-poster.jpg') and name[:-11]+'.mp4' in LOOK: name=name[:-11]+'.mp4'
+        v=LOOK.get(name,(SHOWN_DEFAULT,1,1))
+        shown,wkeep,hkeep=v[0],v[1],v[2]
+        centre=len(v)>3 and v[3]=='c'   # put it at the bottom middle, where no crop can reach it
         frac=min(0.034,max(0.020,TARGET/shown))   # kept within sensible limits for phones too
-        return frac,float(wkeep),float(hkeep)
+        return frac,float(wkeep),float(hkeep),centre
     fonts=['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf','/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf','/Library/Fonts/Arial Bold.ttf','C:/Windows/Fonts/arialbd.ttf']
     font=next((f for f in fonts if os.path.exists(f)),None)
     try:
@@ -420,20 +433,22 @@ def watermark_media():
         path=os.path.join(mdir,f); low=f.lower()
         if Image and low.endswith(('.jpg','.jpeg')):
             im=Image.open(path).convert('RGBA'); w,h=im.size
-            frac,wkeep,hkeep=look(f); vw,vh=w*wkeep,h*hkeep
+            frac,wkeep,hkeep,centre=look(f); vw,vh=w*wkeep,h*hkeep
             size=max(14,round(vw*frac)); fnt=ImageFont.truetype(font,size) if font else ImageFont.load_default(size=size)
             lay=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(lay)
             bb=d.textbbox((0,0),text,font=fnt); tw,th=bb[2]-bb[0],bb[3]-bb[1]
-            right=w*(1+wkeep)/2-vw*0.025; bottom=h*(1+hkeep)/2-vh*0.025
-            xy=(round(right-tw-bb[0]),round(bottom-th-bb[1]))
+            bottom=h*(1+hkeep)/2-vh*0.025
+            x=(w-tw)/2 if centre else w*(1+wkeep)/2-vw*0.025-tw
+            xy=(round(x-bb[0]),round(bottom-th-bb[1]))
             d.text((xy[0]+max(1,size//14),xy[1]+max(1,size//14)),text,font=fnt,fill=(0,0,0,120)); d.text(xy,text,font=fnt,fill=(255,255,255,185))
             Image.alpha_composite(im,lay).convert('RGB').save(path,quality=88,optimize=True,progressive=True); n_img+=1
         elif ffm and low.endswith('.mp4'):
             import subprocess
             tmp=path+'.wm.mp4'
-            frac,wkeep,hkeep=look(f)
+            frac,wkeep,hkeep,centre=look(f)
             fs=f"w*{wkeep*frac:.5f}"
-            xx=f"w*{(1+wkeep)/2-wkeep*0.025:.5f}-tw"; yy=f"h*{(1+hkeep)/2-hkeep*0.025:.5f}-th"
+            xx="(w-tw)/2" if centre else f"w*{(1+wkeep)/2-wkeep*0.025:.5f}-tw"
+            yy=f"h*{(1+hkeep)/2-hkeep*0.025:.5f}-th"
             vf=f"drawtext=text='{text}':{'fontfile='+font+':' if font else ''}fontsize={fs}:x={xx}:y={yy}:fontcolor=white@0.72:shadowcolor=black@0.5:shadowx=2:shadowy=2"
             r=subprocess.run([ffm,'-y','-loglevel','error','-i',path,'-vf',vf,'-c:v','libx264','-crf','21','-preset','veryfast','-pix_fmt','yuv420p','-an','-movflags','+faststart',tmp])
             if r.returncode==0: os.replace(tmp,path); n_vid+=1
