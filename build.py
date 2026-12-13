@@ -365,6 +365,12 @@ vs.forEach(function(v){v.onplay=v.onpause=label});
 function play(){vs.forEach(function(v){var p=v.play();if(p)p.catch(label)})}
 b.onclick=function(){if(allPaused())play();else vs.forEach(function(v){v.pause()})};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){vs.forEach(function(v){v.preload='none'});label()}else play();})();
+(function(){var v=document.querySelector('.nestfilm video');if(!v||!window.IntersectionObserver)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+v.muted=true;var started=false;
+new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){if(!started){started=true;v.preload='auto'}var p=v.play();if(p)p.catch(function(){})}
+ else if(started){v.pause()}})},{threshold:0.35}).observe(v);})();
 </script>
 </body>
 </html>
