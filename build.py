@@ -111,7 +111,7 @@ a('''<style>
 @media (max-width:760px){.bar{padding-top:10px;padding-bottom:0;gap:0}.top nav{width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:10px 12px}[id]{scroll-margin-top:96px}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar"><a href="#" class="strong-link" style="display:contents"><strong>Deepak Nain</strong></a><nav aria-label="Sections"><a href="#news">News</a><a href="#research">Research</a><a href="#gallery">Gallery</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
+<header class="top"><div class="wrap bar"><a href="#" class="strong-link" style="display:contents"><strong>Deepak Nain</strong></a><nav aria-label="Sections"><a href="#research">Research</a><a href="#gallery">Gallery</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#background">Background</a><a href="#news">News</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main">
 <style>
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:48px}
@@ -201,26 +201,6 @@ figure img,figure video{display:block;width:100%;border-radius:8px}video{backgro
 @media (max-width:600px){.pair,.duo,.show,.micro,.micro.lower{grid-template-columns:1fr}.trio{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
 </style>
 ''')
-NEWS=C.get('news',[])
-if NEWS:
-    a('''<style>
-.news li{grid-template-columns:148px 1fr}
-.news .when{color:var(--soft);font-size:.95rem;padding-top:2px}
-.news p{max-width:62ch}
-.news .more{display:inline-block;margin-top:6px;font-size:.95rem}
-@media (max-width:520px){.news li{grid-template-columns:1fr}}
-</style>
-''')
-    out=['<section class="wrap sec" id="news"><h2>News</h2><div>\n<ul class="list news">\n']
-    for n in NEWS:
-        need(n,['date','text'],'news items')
-        li=f'<li><span class="when">{T(n["date"])}</span><div><p>{T(n["text"])}</p>'
-        if n.get('link'):
-            li+=f'<a class="more" href="{n["link"]}">{T(n.get("link_label","Read more"))}</a>'
-        out.append(li+'</div></li>\n')
-    out.append('</ul>\n</div></section>\n')
-    a(''.join(out))
-
 R=C['research']
 rs=[f'<section class="wrap sec" id="research"><h2>Research</h2><div>\n<p class="lead">{T(R["lead"])}</p>\n']
 for th in R['threads']:
@@ -345,7 +325,60 @@ B=C['background']
 a('<section class="wrap sec" id="background"><h2>Background</h2><div><ul class="list">\n'+''.join(f'<li><time>{T(e["years"])}</time><div><p class="title">{T(e["title"])}</p><p class="meta">{"<br>".join(T(x) for x in e.get("details",[]))}</p></div></li>\n' for e in B['entries'])+f'</ul>\n<p style="margin-top:24px">{T(B["memberships"])}</p>\n')
 a(bg_media)
 a('''</div></section>
-</main>
+''')
+
+NEWS=C.get('news',[])
+if NEWS:
+    a('''<style>
+.deck{position:relative}
+.slides{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+.slides::-webkit-scrollbar{display:none}
+.slides:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+.slide.plain{grid-template-columns:1fr}
+.slide .shot img{display:block;width:100%;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 10px rgba(32,26,18,.10)}
+.slide .when{display:block;color:var(--soft);font-size:.95rem}
+.slide p{max-width:56ch;margin-top:10px}
+.slide .more{display:inline-block;margin-top:12px}
+.deckbar{display:flex;align-items:center;gap:16px;margin-top:26px}
+.deckbar button.arrow{width:38px;height:38px;border:1px solid var(--line);background:none;border-radius:50%;cursor:pointer;color:inherit;font-size:1rem;line-height:1}
+.deckbar button.arrow:hover{border-color:var(--gold)}
+.deckbar button.arrow[disabled]{opacity:.35;cursor:default}
+.dots{display:flex;gap:9px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--gold)}
+.deckcount{color:var(--soft);font-size:.9rem;margin-left:auto}
+@media (max-width:600px){.slide{grid-template-columns:1fr}.slide .shot{max-width:210px}}
+@media print{.slides{display:block;overflow:visible}.slide{margin-bottom:18px}.deckbar{display:none}}
+</style>
+''')
+    out=['<section class="wrap sec" id="news"><h2>News</h2><div>\n',
+         '<div class="deck"><div class="slides" id="newsdeck" role="region" aria-label="News, use the arrow keys to move between items" tabindex="0">\n']
+    for n in NEWS:
+        need(n,['date','text'],'news items')
+        pic=n.get('image')
+        if pic and not os.path.exists(os.path.join(ROOT,'media',pic)):
+            fail('A news item names the picture media/'+pic+', which is not in the media folder.')
+        cls='slide' if pic else 'slide plain'
+        sl=f'<article class="{cls}">'
+        if pic:
+            im=f'<img src="media/{pic}" alt="{T(n.get("image_alt",""))}" loading="lazy">'
+            if n.get('link'): im=f'<a href="{n["link"]}">{im}</a>'
+            sl+=f'<figure class="shot">{im}</figure>'
+        sl+=f'<div><span class="when">{T(n["date"])}</span><p>{T(n["text"])}</p>'
+        if n.get('link'): sl+=f'<a class="more" href="{n["link"]}">{T(n.get("link_label","Read more"))}</a>'
+        out.append(sl+'</div></article>\n')
+    out.append('</div>\n')
+    if len(NEWS)>1:
+        dots=''.join(f'<button type="button" aria-label="News item {i+1}"></button>' for i in range(len(NEWS)))
+        out.append('<div class="deckbar"><button type="button" class="arrow prev" aria-label="Previous news item">&#8592;</button>'
+                   f'<div class="dots">{dots}</div>'
+                   '<button type="button" class="arrow next" aria-label="Next news item">&#8594;</button>'
+                   f'<span class="deckcount"><b>1</b> of {len(NEWS)}</span></div>\n')
+    out.append('</div>\n</div></section>\n')
+    a(''.join(out))
+
+a('''</main>
 <style>
 .foot{background:var(--band)}.fine{padding-top:0;padding-bottom:28px;color:var(--soft);font-size:.9rem}.fine p{max-width:none}.foot .sec{border:0}.foot p{max-width:60ch}.mail{font-family:var(--serif);font-size:clamp(1.25rem,3.5vw,1.8rem);display:inline-block;margin-top:14px;overflow-wrap:anywhere}
 </style>
@@ -385,6 +418,19 @@ vs.forEach(function(v){v.onplay=v.onpause=label});
 function play(){vs.forEach(function(v){var p=v.play();if(p)p.catch(label)})}
 b.onclick=function(){if(allPaused())play();else vs.forEach(function(v){v.pause()})};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){vs.forEach(function(v){v.preload='none'});label()}else play();})();
+(function(){var d=document.getElementById('newsdeck');if(!d)return;
+var slides=[].slice.call(d.children),bar=d.parentNode.querySelector('.deckbar');if(!bar||slides.length<2)return;
+var dots=[].slice.call(bar.querySelectorAll('.dots button')),prev=bar.querySelector('.prev'),next=bar.querySelector('.next'),count=bar.querySelector('.deckcount b');
+function current(){var best=0,min=1e9;slides.forEach(function(s,i){var x=Math.abs(s.offsetLeft-d.scrollLeft);if(x<min){min=x;best=i}});return best}
+function mark(){var i=current();dots.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false')});
+ prev.disabled=i===0;next.disabled=i===slides.length-1;if(count)count.textContent=i+1}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));d.scrollTo({left:slides[i].offsetLeft,behavior:'smooth'})}
+prev.onclick=function(){go(current()-1)};next.onclick=function(){go(current()+1)};
+dots.forEach(function(b,i){b.onclick=function(){go(i)}});
+d.addEventListener('scroll',function(){clearTimeout(d._t);d._t=setTimeout(mark,90)});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(current()+1)}
+ else if(e.key==='ArrowLeft'){e.preventDefault();go(current()-1)}});
+window.addEventListener('resize',mark);mark();})();
 (function(){var v=document.querySelector('.nestfilm video');if(!v||!window.IntersectionObserver)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
 v.muted=true;var started=false;

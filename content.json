@@ -25,10 +25,12 @@
    "link_label": "Conference website"
   },
   {
-   "date": "2026",
+   "date": "28 Aug 2026",
    "text": "New paper in <i>Microbial Ecology</i>: the microbiota of four polistine wasp species from India, with Anjali Rana as joint first author.",
    "link": "https://doi.org/10.1007/s00248-026-02866-4",
-   "link_label": "Read the paper"
+   "link_label": "Read the paper",
+   "image": "paper-microbial-ecology-2026.jpg",
+   "image_alt": "First page of the paper in Microbial Ecology"
   }
  ],
  "links": [
@@ -373,7 +375,8 @@
   "watermark_text": "© Deepak Nain",
   "watermark_skip": [
    "cover-",
-   "og."
+   "og.",
+   "paper-"
   ],
   "rights": "© 2026 Deepak Nain. All rights reserved. The photographs and videos on this site may not be copied, downloaded, shared or reused without my written permission."
  }

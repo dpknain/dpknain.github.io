@@ -37,14 +37,16 @@ A small program (`build.py`) turns them into the finished page. GitHub runs it f
 
 Put new entries at the **top** of their list (newest first). Each example is one entry; remember the comma after it when something follows.
 
-**A news item** (in `"news"`). The newest goes at the top. `link` and `link_label` are optional; leave them out for a plain note.
+**A news item** (in `"news"`). The newest goes at the top. News shows as a slider: one item at a time, with arrows and dots. `link`, `link_label`, `image` and `image_alt` are all optional; an item with no picture simply fills the width. For a picture, put the file in `media/` and name it here. A file name starting with `paper-` is published without the watermark, which suits a journal page.
 
 ```json
 {
  "date": "March 2027",
  "text": "Gave a talk at the <i>Polistes</i> meeting in Delhi.",
  "link": "https://example.org/meeting",
- "link_label": "Meeting website"
+ "link_label": "Meeting website",
+ "image": "paper-example.jpg",
+ "image_alt": "First page of the paper"
 },
 ```
 
