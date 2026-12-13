@@ -131,9 +131,8 @@ n_travel=sum('Travel Grant' in _t for _y,_t,_s in awards)
 n_poster=sum(_t=='Best Poster Award' for _y,_t,_s in awards)
 a(f'''<style>
 .stage{{position:relative;overflow:hidden;background:#100c08;height:clamp(500px,82vh,760px)}}
-.films{{position:absolute;top:0;right:0;width:62%;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:3px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+.films{{position:absolute;top:0;right:0;width:62%;height:100%;display:grid;grid-template-columns:1fr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
 .stage video{{width:100%;height:100%;min-width:0;object-fit:cover;object-position:50% 38%;border-radius:0;display:block}}
-.stage video#bgv2{{object-position:50% 50%}}
 .stage .wrap{{position:relative;height:100%;display:flex;align-items:center;pointer-events:none}}
 .stage .cap{{max-width:min(46%,520px)}}
 .stage h1{{color:#faf6ee;font-size:clamp(2.1rem,4.6vw,3.6rem)}}
@@ -146,9 +145,9 @@ a(f'''<style>
 @media print{{.stage{{height:auto}}.films,#bgb{{display:none}}.stage{{background:none}}.stage .cap{{max-width:100%}}.stage h1,.byline,.byline strong{{color:#000}}}}
 </style>
 <div class="stage">
-<div class="films"><video id="bgv" controlsList="nodownload noremoteplayback" disablePictureInPicture muted loop playsinline preload="auto" poster="media/hero-poster.jpg" src="media/hero.mp4" aria-label="A paper wasp emerging from its nest cell"></video><video id="bgv2" controlsList="nodownload noremoteplayback" disablePictureInPicture muted loop playsinline preload="auto" poster="media/male-hero-poster.jpg" src="media/male-hero.mp4" aria-label="A winged adult male Xenos gadagkari under the microscope"></video></div>
+<div class="films"><video id="bgv" controlsList="nodownload noremoteplayback" disablePictureInPicture muted loop playsinline preload="auto" poster="media/hero-poster.jpg" src="media/hero.mp4" aria-label="A paper wasp emerging from its nest cell"></video></div>
 <div class="wrap"><div class="cap"><h1>{T(HERO["headline"])}</h1><p class="byline"><strong>Deepak Nain</strong>{T(HERO["role"])}<br>{T(HERO["affiliation"])}</p></div></div>
-<button type="button" id="bgb">Pause videos</button>
+<button type="button" id="bgb">Pause video</button>
 </div>
 <section class="wrap hero">
 <div>
@@ -220,6 +219,7 @@ a('''<style>
 .year b{display:block;font-family:var(--serif);font-weight:600;font-size:1.05rem}
 .key{margin-top:18px;color:var(--soft);font-size:.95rem}
 .wtop{display:grid;grid-template-columns:290px 1fr;gap:12px 40px;align-items:center}
+.nestfilm{margin-top:26px}
 @media (max-width:700px){.wtop{grid-template-columns:1fr}.wtop figure{max-width:300px}}
 @media (max-width:700px){.year{grid-template-columns:1fr 1fr}}
 </style>
@@ -242,6 +242,7 @@ a(f'''<div class="cycle"><section class="wrap sec"><h2>The wasp</h2><div>
 <li><b>Later in summer</b>Several females found nests together.</li>
 </ol>
 <p class="key">Amber marks the resting periods. Source: <a href="https://doi.org/10.1007/s00114-022-01801-0">Sen et al., 2022</a>.</p>
+{vid("summer-nest","A summer nest of "+PW,"nestfilm")}
 </div></section></div>
 ''')
 def _more():
@@ -359,7 +360,7 @@ Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
 if(!vs.length||!b)return;
 vs.forEach(function(v){v.muted=true});
 function allPaused(){return vs.every(function(v){return v.paused})}
-function label(){b.textContent=allPaused()?'Play videos':'Pause videos'}
+function label(){b.textContent=allPaused()?'Play video':'Pause video'}
 vs.forEach(function(v){v.onplay=v.onpause=label});
 function play(){vs.forEach(function(v){var p=v.play();if(p)p.catch(label)})}
 b.onclick=function(){if(allPaused())play();else vs.forEach(function(v){v.pause()})};
@@ -376,9 +377,8 @@ os.makedirs(OUT)
 shutil.copytree(os.path.join(ROOT,'media'),os.path.join(OUT,'media'))
 
 # --- Pictures and clips the page needs that are not kept as separate files ---------------
-# The two female Xenos photographs are stored here inside this file, and the short clip that
-# plays at the top of the page is cut from media/male.mp4 while the site is being built.
-# Nothing extra has to be uploaded. If you ever put a file of the same name in the media
+# The two female Xenos photographs are stored here inside this file, so nothing extra
+# has to be uploaded. If you ever put a file of the same name in the media
 # folder, that file is used instead and the copy here is ignored.
 EMBEDDED_PHOTOS={
  'female.jpg':"""/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8Q
@@ -1331,21 +1331,11 @@ def make_extras():
         f=os.path.join(md,name)
         if not os.path.exists(f):
             open(f,'wb').write(base64.b64decode(data))
-    src=os.path.join(md,'male.mp4'); clip=os.path.join(md,'male-hero.mp4'); post=os.path.join(md,'male-hero-poster.jpg')
-    ffm=shutil.which('ffmpeg')
-    if not os.path.exists(clip) and os.path.exists(src):
-        ok=False
-        if ffm:
-            ok=subprocess.run([ffm,'-y','-loglevel','error','-ss','20','-t','14','-i',src,'-an',
-                '-c:v','libx264','-crf','25','-preset','veryfast','-pix_fmt','yuv420p',
-                '-movflags','+faststart',clip]).returncode==0
-        if not ok: shutil.copy(src,clip)      # no ffmpeg: play the whole video instead
-    if not os.path.exists(post):
-        done=False
-        if ffm and os.path.exists(clip):
-            done=subprocess.run([ffm,'-y','-loglevel','error','-ss','2','-i',clip,'-frames:v','1','-q:v','3',post]).returncode==0
-        if not done and os.path.exists(os.path.join(md,'male-poster.jpg')):
-            shutil.copy(os.path.join(md,'male-poster.jpg'),post)
+    for v in ('summer-nest',):
+        mp4=os.path.join(md,v+'.mp4'); poster=os.path.join(md,v+'-poster.jpg')
+        if os.path.exists(mp4) and not os.path.exists(poster):
+            ffm=shutil.which('ffmpeg')
+            if ffm: subprocess.run([ffm,'-y','-loglevel','error','-ss','6','-i',mp4,'-frames:v','1','-q:v','3',poster])
 make_extras()
 for extra in ('cv.pdf',):
     if os.path.exists(os.path.join(ROOT,extra)): shutil.copy(os.path.join(ROOT,extra),OUT)
@@ -1373,7 +1363,7 @@ def watermark_media():
     # uses the defaults below, which suit most photos.
     SHOWN_DEFAULT=374.0; TARGET=12.0   # the watermark should look about 12 screen pixels tall
     LOOK={
-      'hero.mp4':(495,0.805,1,'c'),'male-hero.mp4':(495,0.503,1,'c'),
+      'hero.mp4':(992,1,.50),'summer-nest.mp4':(964,1,1),
       'portrait.jpg':(450,1,1),'xenos-male.jpg':(700,1,1),'histology.jpg':(700,1,1),
       'male.mp4':(474,1,1),'sem-eye.jpg':(474,1,1),'female.jpg':(474,1,1),
       'female-planidia.jpg':(474,1,1),'pupal-caps.jpg':(578,1,1),'stylopised.mp4':(370,1,.702),
